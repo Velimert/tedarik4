@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supplier Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1>Supplier Finder</h1>
+            <p>Find suppliers for your Etsy products.</p>
+        </header>
+
+        <!-- Search Form Section -->
+        <section class="search-section">
+            <form id="search-form">
+                <input 
+                    type="url" 
+                    id="etsy-url" 
+                    placeholder="Paste Etsy product URL..." 
+                    required 
+                />
+                <button type="submit" id="search-btn">Search Product</button>
+            </form>
+        </section>
+
+        <!-- Loading Section -->
+        <div id="loading-container" class="loading-container hidden">
+            <div class="spinner"></div>
+            <p id="loading-text">Reading Etsy URL...</p>
+        </div>
+
+        <!-- Error Section -->
+        <div id="error-container" class="error-card hidden">
+            <h3 id="error-title">Unable to retrieve Etsy product data</h3>
+            <p id="error-message">Direct web requests from browsers are blocked by CORS policies. Please configure a backend proxy or server endpoint.</p>
+        </div>
+
+        <!-- Results Section -->
+        <main id="results-container" class="results-container hidden">
+            
+            <!-- Etsy Product Information Card -->
+            <section class="section-block">
+                <h2>Product Information</h2>
+                <div id="etsy-product-card" class="card etsy-card">
+                    <!-- JS injects content here -->
+                </div>
+                
+                <div class="action-block">
+                    <button id="search-suppliers-btn" class="btn-primary-action">Search Real Suppliers</button>
+                </div>
+            </section>
+
+            <!-- Supplier Results Section -->
+            <section id="supplier-section" class="section-block hidden">
+                <div class="section-header">
+                    <h2>Supplier Results</h2>
+                    <div id="sort-container" class="sort-container hidden">
+                        <label for="sort-price">Sort by:</label>
+                        <select id="sort-price">
+                            <option value="asc">Price: Low to High</option>
+                            <option value="desc">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="suppliers-grid" class="suppliers-grid">
+                    <!-- JS injects content here -->
+                </div>
+            </section>
+
+            <!-- Aşama 4: Supplier Comparison Section -->
+            <section id="comparison-section" class="section-block hidden">
+                <div class="section-header">
+                    <h2>Supplier Comparison Table</h2>
+                    <div class="sort-container">
+                        <label for="sort-comparison">Sort Comparison:</label>
+                        <select id="sort-comparison">
+                            <option value="lowestPrice">Lowest Price First</option>
+                            <option value="fastestShipping">Fastest Shipping First</option>
+                            <option value="supplierName">Supplier Name</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="comparison-table">
+                        <thead>
+                            <tr>
+                                <th>Supplier</th>
+                                <th>Product Price</th>
+                                <th>Shipping</th>
+                                <th>Total Cost</th>
+                                <th>Est. Delivery</th>
+                                <th>Badges</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="comparison-tbody">
+                            <!-- JS injects comparison rows here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Aşama 4: Profit Calculator Section -->
+            <section id="profit-section" class="section-block hidden">
+                <h2>Profit Calculator</h2>
+                <div class="card profit-card">
+                    
+                    <div class="profit-inputs-grid">
+                        <div class="input-group">
+                            <label for="calc-selling-price">Etsy Selling Price ($)</label>
+                            <input type="number" id="calc-selling-price" step="0.01" min="0" placeholder="0.00">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="calc-prod-cost">Supplier Product Cost ($)</label>
+                            <input type="number" id="calc-prod-cost" step="0.01" min="0" placeholder="0.00">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="calc-ship-cost">Shipping Cost ($)</label>
+                            <input type="number" id="calc-ship-cost" step="0.01" min="0" placeholder="0.00">
+                        </div>
+
+                        <div class="input-group">
+                            <label for="calc-etsy-fee">Etsy Fees (%)</label>
+                            <input type="number" id="calc-etsy-fee" step="0.1" min="0" value="6.5">
+                        </div>
+                    </div>
+
+                    <div class="profit-summary">
+                        <div class="summary-item">
+                            <span class="summary-label">Gross Cost</span>
+                            <span id="res-gross-cost" class="summary-value">$0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span class="summary-label">Etsy Fees</span>
+                            <span id="res-etsy-fees" class="summary-value">$0.00</span>
+                        </div>
+                        <div class="summary-item highlight">
+                            <span class="summary-label">Estimated Profit</span>
+                            <span id="res-estimated-profit" class="summary-value profit-positive">$0.00</span>
+                        </div>
+                        <div class="summary-item highlight">
+                            <span class="summary-label">Profit Margin</span>
+                            <span id="res-profit-margin" class="summary-value profit-positive">0.00%</span>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modüler JS Yapısı -->
+    <script src="etsy.js"></script>
+    <script src="supplier.js"></script>
+    <script src="comparison.js"></script>
+    <script src="profit.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
